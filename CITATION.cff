@@ -9,6 +9,7 @@ abstract: >-
 type: software
 license: MIT
 repository-code: "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network"
+doi: "10.5281/zenodo.24920152"
 keywords:
   - federated learning
   - brain connectivity

@@ -61,8 +61,8 @@ python scripts/pipeline.py serve --port 8765
    ```
 
    The script reads `.zenodo.json`, uploads `git archive` of the tag and publishes the
-   deposition, printing the DOI. Add that DOI to `CITATION.cff` (field `doi`) and to the
-   README archiving section.
+   deposition, printing the DOI. The v1.0.0 deposit is 10.5281/zenodo.24920152 (https://zenodo.org/records/24920152); the DOI is
+   recorded in `CITATION.cff` (field `doi`) and in the README archiving section.
 4. Software Heritage: submit the repository URL through *Save code now*, or run
 
    ```bash

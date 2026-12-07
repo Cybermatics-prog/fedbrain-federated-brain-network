@@ -365,7 +365,7 @@ A fresh clone installs with `python scripts/pipeline.py setup` and verifies with
 `python scripts/pipeline.py verify`; [docs/ARCHIVAL.md](docs/ARCHIVAL.md) lists the exact
 commands, expected outputs and the checklist used for this release.
 
-- DOI: to be added here once the Zenodo deposit is published.
+- DOI: [10.5281/zenodo.24920152](https://doi.org/10.5281/zenodo.24920152) (Zenodo record https://zenodo.org/records/24920152).
 - Software Heritage snapshot of v1.0.0: `swh:1:snp:2d2c15a991607b5aba9f47ee9cfba9c70aeda2df`
   ([snapshot record](https://archive.softwareheritage.org/api/1/snapshot/2d2c15a991607b5aba9f47ee9cfba9c70aeda2df/)); save request accepted on 2026-12-07.
 

@@ -47,6 +47,21 @@ def metadata(tag: str) -> dict:
     }
 
 
+
+def discard_open_drafts(token: str, base: str, title: str) -> int:
+    """Remove unpublished drafts left over from an interrupted run."""
+    listing = call(f'{base}/api/deposit/depositions?size=100', token)
+    removed = 0
+    for item in listing if isinstance(listing, list) else []:
+        if item.get('submitted'):
+            continue
+        item_title = item.get('title') or item.get('metadata', {}).get('title')
+        if item_title == title:
+            call(f"{base}/api/deposit/depositions/{item['id']}", token, method='DELETE')
+            removed += 1
+    return removed
+
+
 def call(url: str, token: str, method: str = 'GET', payload: dict | None = None,
          data: bytes | None = None, content_type: str = 'application/json') -> dict:
     headers = {'Authorization': f'Bearer {token}', 'User-Agent': 'fedbrain-zenodo'}
@@ -91,6 +106,9 @@ def main() -> int:
         raise SystemExit('Set ZENODO_TOKEN to a personal access token with deposit:write.')
     base = 'https://sandbox.zenodo.org' if args.sandbox else 'https://zenodo.org'
 
+    discarded = discard_open_drafts(token, base, payload['metadata']['title'])
+    if discarded:
+        print(f'removed {discarded} unpublished draft(s) from an earlier attempt', flush=True)
     print('creating deposition ...', flush=True)
     deposition = call(f'{base}/api/deposit/depositions', token, method='POST', payload={})
     deposition_id = deposition['id']
@@ -99,7 +117,8 @@ def main() -> int:
     print('uploading archive ...', flush=True)
     blob = archive(args.tag)
     name = f'fedbrain-{args.tag}.tar.gz'
-    call(f'{bucket}/{name}', token, method='PUT', data=blob, content_type='application/gzip')
+    call(f'{bucket}/{name}', token, method='PUT', data=blob,
+         content_type='application/octet-stream')
 
     print('setting metadata ...', flush=True)
     call(f'{base}/api/deposit/depositions/{deposition_id}', token, method='PUT', payload=payload)
