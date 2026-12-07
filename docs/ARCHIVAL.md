@@ -53,17 +53,24 @@ python scripts/pipeline.py serve --port 8765
 
 1. Tag the release: `git tag -a v1.0.0 -m "v1.0.0" && git push origin v1.0.0`.
 2. Publish a GitHub release for `v1.0.0`; GitHub stores an immutable source tarball.
-3. Zenodo: enable the repository in the Zenodo GitHub integration, then publish the release
-   again or create a new one. Zenodo reads `.zenodo.json` for the deposit metadata and mints
-   the DOI. Add the DOI to `CITATION.cff` (field `doi`) and to the README once it exists.
+3. Zenodo, one of two ways. Either enable the repository in the Zenodo GitHub integration and
+   (re)publish the `v1.0.0` release, or deposit through the API with a personal token:
+
+   ```bash
+   ZENODO_TOKEN=<token with deposit:write> python scripts/zenodo_deposit.py --tag v1.0.0
+   ```
+
+   The script reads `.zenodo.json`, uploads `git archive` of the tag and publishes the
+   deposition, printing the DOI. Add that DOI to `CITATION.cff` (field `doi`) and to the
+   README archiving section.
 4. Software Heritage: submit the repository URL through *Save code now*, or run
 
    ```bash
    curl -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/Cybermatics-prog/fedbrain-federated-brain-network/"
    ```
 
-   and record the returned `save_request_status_url`; the archived snapshot is directory
-   `swh:1:dir:...` once the request is accepted.
+   and record the returned `save_request_status_url`. The v1.0.0 request was accepted on
+   2026-12-07 and archived as `swh:1:snp:76c537542de3494c857dabcd565d790d52907fd4` (visit status `full`).
 5. Keep `fedbrain-osf-readiness.patch` in the repository root: it is the self-contained diff
    that made this snapshot archival-ready, for reviewers who want to see the exact change.
 

@@ -359,13 +359,15 @@ ships with the code:
 | `codemeta.json` | CodeMeta record for Software Heritage and other catalogues |
 | `requirements-lock.txt` | exact dependency versions, installed by `python scripts/pipeline.py setup --exact` |
 | `docs/ARCHIVAL.md` | archive contents, fresh-install checklist, DOI and Software Heritage steps |
+| `scripts/zenodo_deposit.py` | one-command Zenodo deposit when a `ZENODO_TOKEN` is available |
 
 A fresh clone installs with `python scripts/pipeline.py setup` and verifies with
 `python scripts/pipeline.py verify`; [docs/ARCHIVAL.md](docs/ARCHIVAL.md) lists the exact
 commands, expected outputs and the checklist used for this release.
 
 - DOI: to be added here once the Zenodo deposit is published.
-- Software Heritage: to be added here once the save request is accepted.
+- Software Heritage snapshot of v1.0.0: `swh:1:snp:76c537542de3494c857dabcd565d790d52907fd4`
+  ([snapshot record](https://archive.softwareheritage.org/api/1/snapshot/76c537542de3494c857dabcd565d790d52907fd4/)); save request accepted on 2026-12-07.
 
 ## Data sources
 

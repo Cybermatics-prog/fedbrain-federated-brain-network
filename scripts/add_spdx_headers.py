@@ -31,7 +31,8 @@ STYLES = {
 }
 EXTRA_FILES = {'.gitignore': ('# ', ''), '.gitattributes': ('# ', ''), 'Makefile': ('# ', '')}
 # Covered by REUSE.toml annotations or are the license text itself.
-SKIP = {'LICENSE', 'LICENSES/MIT.txt', 'REUSE.toml', 'docs/article.txt'}
+SKIP = {'LICENSE', 'LICENSES/MIT.txt', 'REUSE.toml', 'docs/article.txt',
+        'fedbrain-osf-readiness.patch'}
 
 
 def tracked() -> list[str]:
