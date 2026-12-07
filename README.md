@@ -366,8 +366,8 @@ A fresh clone installs with `python scripts/pipeline.py setup` and verifies with
 commands, expected outputs and the checklist used for this release.
 
 - DOI: to be added here once the Zenodo deposit is published.
-- Software Heritage snapshot of v1.0.0: `swh:1:snp:76c537542de3494c857dabcd565d790d52907fd4`
-  ([snapshot record](https://archive.softwareheritage.org/api/1/snapshot/76c537542de3494c857dabcd565d790d52907fd4/)); save request accepted on 2026-12-07.
+- Software Heritage snapshot of v1.0.0: `swh:1:snp:2d2c15a991607b5aba9f47ee9cfba9c70aeda2df`
+  ([snapshot record](https://archive.softwareheritage.org/api/1/snapshot/2d2c15a991607b5aba9f47ee9cfba9c70aeda2df/)); save request accepted on 2026-12-07.
 
 ## Data sources
 

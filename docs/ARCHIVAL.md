@@ -70,7 +70,7 @@ python scripts/pipeline.py serve --port 8765
    ```
 
    and record the returned `save_request_status_url`. The v1.0.0 request was accepted on
-   2026-12-07 and archived as `swh:1:snp:76c537542de3494c857dabcd565d790d52907fd4` (visit status `full`).
+   2026-12-07 and archived as `swh:1:snp:2d2c15a991607b5aba9f47ee9cfba9c70aeda2df` (visit status `full`).
 5. Keep `fedbrain-osf-readiness.patch` in the repository root: it is the self-contained diff
    that made this snapshot archival-ready, for reviewers who want to see the exact change.
 
