@@ -1,0 +1,376 @@
+diff --git a/.gitignore b/.gitignore
+index df02047..5a556a5 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -45,3 +45,4 @@ web/ui_*.py
+ .DS_Store
+ Thumbs.db
+ *.log
++.venv.system/
+diff --git a/.zenodo.json b/.zenodo.json
+new file mode 100644
+index 0000000..f1819e1
+--- /dev/null
++++ b/.zenodo.json
+@@ -0,0 +1,29 @@
++{
++  "title": "FedBrain: six-site federated learning for multi-site brain-network analysis",
++  "description": "A six-site federated learning system for brain-network analysis on public ABIDE-I derivatives. It trains a shared encoder with per-site private experts and gates, records every client and server event of a short run, and ships a browser interface that replays the recorded trace and shows which data stay at each site and which tensors cross the federation boundary. The archive contains the source, configuration files, tests and the recorded eight-round demo trace; public imaging data are downloaded at runtime and are not redistributed.",
++  "upload_type": "software",
++  "access_right": "open",
++  "license": "MIT",
++  "language": "eng",
++  "version": "1.0.0",
++  "keywords": [
++    "federated learning",
++    "brain connectivity",
++    "ABIDE",
++    "privacy-preserving machine learning",
++    "reproducible research"
++  ],
++  "creators": [
++    {
++      "name": "Cybermatics-prog"
++    }
++  ],
++  "related_identifiers": [
++    {
++      "identifier": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network",
++      "relation": "isSupplementTo",
++      "scheme": "url"
++    }
++  ],
++  "notes": "The repository is the version of record. Public data are downloaded with `python scripts/pipeline.py data`; the recorded trace under runs/ is included so the interface can be inspected without training."
++}
+diff --git a/README.md b/README.md
+index 8304123..fdd58a9 100644
+--- a/README.md
++++ b/README.md
+@@ -30,6 +30,7 @@ background and the group's federated publications are collected in
+ - [Related federated work](#related-federated-work)
+ - [Documentation](#documentation)
+ - [Limitations and non-claims](#limitations-and-non-claims)
++- [Archiving and citation](#archiving-and-citation)
+ - [Data sources](#data-sources)
+ - [License](#license)
+ 
+@@ -235,7 +236,11 @@ Makefile                   make targets that delegate to scripts/pipeline.py
+ setup.sh                   POSIX convenience wrapper (optional)
+ setup.ps1, start.ps1       PowerShell convenience wrappers (optional)
+ pyproject.toml             project metadata and dependencies
+-requirements.txt           runtime dependencies
++requirements.txt           runtime dependency ranges
++requirements-lock.txt      exact versions for the reference environment
++.zenodo.json               Zenodo deposit metadata
++codemeta.json              CodeMeta software metadata
++docs/ARCHIVAL.md           archive contents and fresh-install checklist
+ LICENSE, LICENSES/MIT.txt  MIT license text
+ REUSE.toml                 license annotations for JSON records and images
+ CITATION.cff               citation metadata
+@@ -342,6 +347,26 @@ how to add a publication and which module or document it belongs to.
+ - **Research use only.** HC and ASD are the source dataset's research labels; this is not a
+   diagnostic device.
+ 
++## Archiving and citation
++
++The v1.0.0 snapshot is archived from this repository. The metadata that archival services read
++ships with the code:
++
++| File | Purpose |
++|---|---|
++| `CITATION.cff` | citation metadata for GitHub, Zenodo and reference managers |
++| `.zenodo.json` | Zenodo deposit metadata: title, creators, license, keywords |
++| `codemeta.json` | CodeMeta record for Software Heritage and other catalogues |
++| `requirements-lock.txt` | exact dependency versions, installed by `python scripts/pipeline.py setup --exact` |
++| `docs/ARCHIVAL.md` | archive contents, fresh-install checklist, DOI and Software Heritage steps |
++
++A fresh clone installs with `python scripts/pipeline.py setup` and verifies with
++`python scripts/pipeline.py verify`; [docs/ARCHIVAL.md](docs/ARCHIVAL.md) lists the exact
++commands, expected outputs and the checklist used for this release.
++
++- DOI: to be added here once the Zenodo deposit is published.
++- Software Heritage: to be added here once the save request is accepted.
++
+ ## Data sources
+ 
+ ABIDE-I PCP derivatives (CPAC `filt_noglobal`, AAL116) come from the public
+diff --git a/REUSE.toml b/REUSE.toml
+index 33d1585..2ebd2fb 100644
+--- a/REUSE.toml
++++ b/REUSE.toml
+@@ -10,7 +10,7 @@ SPDX-PackageDownloadLocation = "https://github.com/Cybermatics-prog/fedbrain-fed
+ SPDX-PackageCopyrightText = "2026 Cybermatics-prog"
+ 
+ [[annotations]]
+-path = ["configs/*.json", "runs/**/*.json"]
++path = ["configs/*.json", "runs/**/*.json", ".zenodo.json", "codemeta.json"]
+ SPDX-FileCopyrightText = "2026 Cybermatics-prog"
+ SPDX-License-Identifier = "MIT"
+ 
+diff --git a/codemeta.json b/codemeta.json
+new file mode 100644
+index 0000000..5a12de8
+--- /dev/null
++++ b/codemeta.json
+@@ -0,0 +1,41 @@
++{
++  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
++  "@type": "SoftwareSourceCode",
++  "identifier": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network",
++  "name": "FedBrain",
++  "description": "Six-site federated learning system for brain-network analysis on public ABIDE-I derivatives, with a recorded per-round trace and a browser interface that visualises which data stay at each site.",
++  "version": "1.0.0",
++  "datePublished": "2026-12-07",
++  "license": "https://spdx.org/licenses/MIT",
++  "codeRepository": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network",
++  "issueTracker": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network/issues",
++  "programmingLanguage": ["Python", "JavaScript"],
++  "runtimePlatform": "Python 3.10 or newer; Linux, macOS and Windows",
++  "operatingSystem": ["Linux", "macOS", "Windows"],
++  "applicationCategory": "Research software",
++  "keywords": [
++    "federated learning",
++    "brain connectivity",
++    "ABIDE",
++    "privacy-preserving machine learning"
++  ],
++  "author": [
++    {
++      "@type": "Organization",
++      "name": "Cybermatics-prog"
++    }
++  ],
++  "softwareRequirements": [
++    "numpy",
++    "scipy",
++    "scikit-learn",
++    "torch",
++    "fastapi",
++    "uvicorn",
++    "pydantic",
++    "requests"
++  ],
++  "buildInstructions": "python scripts/pipeline.py setup",
++  "readme": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network/blob/main/README.md",
++  "referencePublication": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network/blob/main/docs/RELATED_WORK.md"
++}
+diff --git a/docs/ARCHIVAL.md b/docs/ARCHIVAL.md
+new file mode 100644
+index 0000000..f300df9
+--- /dev/null
++++ b/docs/ARCHIVAL.md
+@@ -0,0 +1,78 @@
++# SPDX-License-Identifier: MIT
++# Archival, DOI and fresh-install readiness
++
++This page records how the v1.0.0 snapshot is archived and how a reviewer verifies it from a
++clean machine. It is the checklist referenced by the release notes.
++
++## What the archive contains
++
++Only git-tracked files are archived. That is: `fedbrain/`, `web/`, `configs/`, `scripts/`,
++`tests/`, `docs/` (including `docs/images/`), the two recorded run records under `runs/`,
++`Makefile`, `setup.sh`, `setup.ps1`, `start.ps1`, `pyproject.toml`, `requirements.txt`,
++`requirements-lock.txt`, `CITATION.cff`, `.zenodo.json`, `codemeta.json`, `REUSE.toml`,
++`LICENSE`, `LICENSES/` and this page.
++
++Not archived, and rebuilt locally: the ~2 GB ABIDE-I derivatives (`data/`), the FC/BOLD
++cache (`artifacts/`), model checkpoints (`*.pt`) and browser QA screenshots (`web/qa/`).
++
++## Fresh install, from nothing
++
++```bash
++git clone https://github.com/Cybermatics-prog/fedbrain-federated-brain-network.git
++cd fedbrain-federated-brain-network
++python scripts/pipeline.py setup          # creates .venv and installs requirements.txt
++python scripts/pipeline.py verify         # compliance, English scan, tests, data checks
++```
++
++`setup --exact` installs `requirements-lock.txt` instead, which pins every dependency to the
++version used for the published measurements. Expect the first install to download PyTorch
++(roughly 2 GB on a CUDA build); a CPU-only wheel is enough for the tests and the interface.
++
++Then, to run the pipeline end to end:
++
++```bash
++python scripts/pipeline.py data           # downloads the public ABIDE-I derivatives
++python scripts/pipeline.py features       # builds the FC/BOLD cache for the health views
++python scripts/pipeline.py demo           # trains the recorded eight-round demo trace
++python scripts/pipeline.py serve --port 8765
++```
++
++## Checklist used for v1.0.0
++
++| Item | Command or action | Expected |
++|---|---|---|
++| Clone and install | `python scripts/pipeline.py setup` | `.venv/` created, dependencies installed |
++| Test suite | `python scripts/pipeline.py test` | 91 tests pass |
++| Verification bundle | `python scripts/pipeline.py verify` | compliance and English checks pass; tests pass; the browser check runs when data and playwright are present |
++| Public data | `python scripts/pipeline.py data` | 465 subjects, 0 failures, `data/abide/manifest.json` written |
++| Health cache | `python scripts/pipeline.py features` | 465 subjects / 241 HC / 224 ASD, 116x116 matrices |
++| Demo trace | `python scripts/pipeline.py demo` | `runs/demo-run/` with eight rounds and a recorded trace |
++| Interface | `python scripts/pipeline.py serve --port 8765` | interface at http://127.0.0.1:8765, federated data-flow figure populated |
++
++## Archival steps
++
++1. Tag the release: `git tag -a v1.0.0 -m "v1.0.0" && git push origin v1.0.0`.
++2. Publish a GitHub release for `v1.0.0`; GitHub stores an immutable source tarball.
++3. Zenodo: enable the repository in the Zenodo GitHub integration, then publish the release
++   again or create a new one. Zenodo reads `.zenodo.json` for the deposit metadata and mints
++   the DOI. Add the DOI to `CITATION.cff` (field `doi`) and to the README once it exists.
++4. Software Heritage: submit the repository URL through *Save code now*, or run
++
++   ```bash
++   curl -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/Cybermatics-prog/fedbrain-federated-brain-network/"
++   ```
++
++   and record the returned `save_request_status_url`; the archived snapshot is directory
++   `swh:1:dir:...` once the request is accepted.
++5. Keep `fedbrain-osf-readiness.patch` in the repository root: it is the self-contained diff
++   that made this snapshot archival-ready, for reviewers who want to see the exact change.
++
++## Metadata files
++
++| File | Consumer | Purpose |
++|---|---|---|
++| `CITATION.cff` | GitHub, Zenodo, reference managers | citation metadata |
++| `.zenodo.json` | Zenodo | deposit title, creators, license, keywords |
++| `codemeta.json` | Software Heritage, CodeMeta tools | software metadata |
++| `requirements-lock.txt` | `pipeline.py setup --exact` | exact dependency versions |
++| `REUSE.toml` + SPDX headers | license audits | per-file license identifiers |
+diff --git a/pyproject.toml b/pyproject.toml
+index db985c7..0492606 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -20,13 +20,14 @@ classifiers = [
+ ]
+ dependencies = [
+   "numpy>=1.26,<2",
+-  "scipy>=1.13",
++  "scipy>=1.13,<1.18",
+   "scikit-learn>=1.5",
+   "torch>=2.7",
+   "requests>=2.31",
+   "fastapi>=0.115",
+   "uvicorn>=0.30",
+   "pydantic>=2.8",
++  "httpx>=0.29",
+ ]
+ 
+ [project.optional-dependencies]
+diff --git a/requirements-lock.txt b/requirements-lock.txt
+new file mode 100644
+index 0000000..4bc4edd
+--- /dev/null
++++ b/requirements-lock.txt
+@@ -0,0 +1,19 @@
++# SPDX-License-Identifier: MIT
++# Exact versions verified by a fresh install and a full test run on
++# Python 3.12.7 / Windows (CPU wheel of torch). Install with:
++#
++#   python scripts/pipeline.py setup --exact
++#
++# torch is pinned to the default wheel of the platform; for a CUDA build install the
++# matching wheel from the PyTorch index first, then run setup --exact to add the rest.
++# Browser checks additionally need `python -m pip install playwright` and
++# `python -m playwright install msedge`; they are not required by the test suite.
++numpy==1.26.4
++scipy==1.17.1
++scikit-learn==1.9.1
++torch==2.15.0
++fastapi==0.165.2
++uvicorn==0.55.0
++pydantic==2.14.4
++requests==2.34.2
++httpx==0.29.0
+diff --git a/requirements.txt b/requirements.txt
+index 7b03159..9b55a46 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,9 +1,10 @@
+ # SPDX-License-Identifier: MIT
+ numpy>=1.26,<2
+-scipy>=1.13
++scipy>=1.13,<1.18
+ scikit-learn>=1.5
+ torch>=2.7
+ requests>=2.31
+ fastapi>=0.115
+ uvicorn>=0.30
+ pydantic>=2.8
++httpx>=0.29
+diff --git a/scripts/check_compliance.py b/scripts/check_compliance.py
+index c9b0005..2bc1f99 100644
+--- a/scripts/check_compliance.py
++++ b/scripts/check_compliance.py
+@@ -137,11 +137,29 @@ def check_dependencies() -> list[str]:
+     return problems
+ 
+ 
++def check_lock_file() -> list[str]:
++    problems = []
++    requirements = ROOT / 'requirements.txt'
++    lock = ROOT / 'requirements-lock.txt'
++    if not lock.is_file():
++        return ['requirements-lock.txt is missing']
++    wanted = {normalise(line) for line in requirements.read_text(encoding='utf-8').splitlines()
++              if line.strip() and not line.strip().startswith('#')}
++    pinned = {normalise(line.split('==')[0]) for line in lock.read_text(encoding='utf-8').splitlines()
++              if line.strip() and not line.strip().startswith('#')}
++    if wanted - pinned:
++        problems.append('requirements-lock.txt does not pin: ' + ', '.join(sorted(wanted - pinned)))
++    if pinned - wanted:
++        problems.append('requirements-lock.txt has entries not in requirements.txt: '
++                        + ', '.join(sorted(pinned - wanted)))
++    return problems
++
++
+ def violations() -> list[str]:
+     files = tracked()
+     patterns = reuse_annotations()
+     return (check_headers(files, patterns) + check_paths(files) +
+-            check_run_records(files) + check_dependencies())
++            check_run_records(files) + check_dependencies() + check_lock_file())
+ 
+ 
+ def main() -> int:
+diff --git a/scripts/pipeline.py b/scripts/pipeline.py
+index eccec07..b09e41e 100644
+--- a/scripts/pipeline.py
++++ b/scripts/pipeline.py
+@@ -66,13 +66,15 @@ def step(label, *command, cwd=None):
+     return (label, tuple(command), cwd)
+ 
+ 
+-def cmd_setup(dry_run: bool) -> None:
++def cmd_setup(dry_run: bool, exact: bool = False) -> None:
+     # Create the environment first, then install into it: resolving the interpreter before
+     # the venv exists would install the dependencies into whatever Python invoked this script.
+     if not venv_python().is_file():
+         run([step('create virtual environment', Path(sys.executable), '-m', 'venv', VENV)], dry_run)
+-    run([step('install dependencies', python(), '-m', 'pip', 'install', '-r',
+-              ROOT / 'requirements.txt')], dry_run)
++    lock = ROOT / 'requirements-lock.txt'
++    requirements = lock if exact and lock.is_file() else ROOT / 'requirements.txt'
++    print(f'\n== requirements file: {requirements.name}')
++    run([step('install dependencies', python(), '-m', 'pip', 'install', '-r', requirements)], dry_run)
+     print('\nEnvironment ready. Next: python scripts/pipeline.py data')
+ 
+ 
+@@ -222,12 +224,15 @@ def main() -> int:
+             sub.add_argument('--run-id', default='demo-run',
+                              help='run directory to write (default: demo-run)')
+             sub.add_argument('--force', action='store_true', help='retrain even if the run directory exists')
++        if name == 'setup':
++            sub.add_argument('--exact', action='store_true',
++                             help='install requirements-lock.txt (exact versions of the reference environment)')
+     serve = subparsers.add_parser('serve', help='start the API and interface')
+     serve.add_argument('--port', type=int, default=8765, help='port to listen on (default: 8765)')
+ 
+     args = parser.parse_args()
+     handlers = {
+-        'setup': lambda: cmd_setup(args.dry_run),
++        'setup': lambda: cmd_setup(args.dry_run, getattr(args, 'exact', False)),
+         'data': lambda: cmd_data(args.dry_run),
+         'features': lambda: cmd_features(args.dry_run),
+         'test': lambda: cmd_test(args.dry_run),
