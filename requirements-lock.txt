@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Exact versions verified by a fresh install and a full test run on
+# Python 3.12.7 / Windows (CPU wheel of torch). Install with:
+#
+#   python scripts/pipeline.py setup --exact
+#
+# torch is pinned to the default wheel of the platform; for a CUDA build install the
+# matching wheel from the PyTorch index first, then run setup --exact to add the rest.
+# Browser checks additionally need `python -m pip install playwright` and
+# `python -m playwright install msedge`; they are not required by the test suite.
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.1
+torch==2.15.0
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+requests==2.34.2
+httpx==0.29.0

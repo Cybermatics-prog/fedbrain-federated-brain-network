@@ -30,6 +30,7 @@ background and the group's federated publications are collected in
 - [Related federated work](#related-federated-work)
 - [Documentation](#documentation)
 - [Limitations and non-claims](#limitations-and-non-claims)
+- [Archiving and citation](#archiving-and-citation)
 - [Data sources](#data-sources)
 - [License](#license)
 
@@ -235,7 +236,11 @@ Makefile                   make targets that delegate to scripts/pipeline.py
 setup.sh                   POSIX convenience wrapper (optional)
 setup.ps1, start.ps1       PowerShell convenience wrappers (optional)
 pyproject.toml             project metadata and dependencies
-requirements.txt           runtime dependencies
+requirements.txt           runtime dependency ranges
+requirements-lock.txt      exact versions for the reference environment
+.zenodo.json               Zenodo deposit metadata
+codemeta.json              CodeMeta software metadata
+docs/ARCHIVAL.md           archive contents and fresh-install checklist
 LICENSE, LICENSES/MIT.txt  MIT license text
 REUSE.toml                 license annotations for JSON records and images
 CITATION.cff               citation metadata
@@ -341,6 +346,26 @@ how to add a publication and which module or document it belongs to.
   client/upload/aggregate/broadcast sequence and is not the 50-round performance experiment.
 - **Research use only.** HC and ASD are the source dataset's research labels; this is not a
   diagnostic device.
+
+## Archiving and citation
+
+The v1.0.0 snapshot is archived from this repository. The metadata that archival services read
+ships with the code:
+
+| File | Purpose |
+|---|---|
+| `CITATION.cff` | citation metadata for GitHub, Zenodo and reference managers |
+| `.zenodo.json` | Zenodo deposit metadata: title, creators, license, keywords |
+| `codemeta.json` | CodeMeta record for Software Heritage and other catalogues |
+| `requirements-lock.txt` | exact dependency versions, installed by `python scripts/pipeline.py setup --exact` |
+| `docs/ARCHIVAL.md` | archive contents, fresh-install checklist, DOI and Software Heritage steps |
+
+A fresh clone installs with `python scripts/pipeline.py setup` and verifies with
+`python scripts/pipeline.py verify`; [docs/ARCHIVAL.md](docs/ARCHIVAL.md) lists the exact
+commands, expected outputs and the checklist used for this release.
+
+- DOI: to be added here once the Zenodo deposit is published.
+- Software Heritage: to be added here once the save request is accepted.
 
 ## Data sources
 

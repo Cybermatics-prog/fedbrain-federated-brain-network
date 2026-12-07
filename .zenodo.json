@@ -1,0 +1,29 @@
+{
+  "title": "FedBrain: six-site federated learning for multi-site brain-network analysis",
+  "description": "A six-site federated learning system for brain-network analysis on public ABIDE-I derivatives. It trains a shared encoder with per-site private experts and gates, records every client and server event of a short run, and ships a browser interface that replays the recorded trace and shows which data stay at each site and which tensors cross the federation boundary. The archive contains the source, configuration files, tests and the recorded eight-round demo trace; public imaging data are downloaded at runtime and are not redistributed.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "federated learning",
+    "brain connectivity",
+    "ABIDE",
+    "privacy-preserving machine learning",
+    "reproducible research"
+  ],
+  "creators": [
+    {
+      "name": "Cybermatics-prog"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Cybermatics-prog/fedbrain-federated-brain-network",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "The repository is the version of record. Public data are downloaded with `python scripts/pipeline.py data`; the recorded trace under runs/ is included so the interface can be inspected without training."
+}

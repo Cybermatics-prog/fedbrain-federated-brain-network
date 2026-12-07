@@ -137,11 +137,29 @@ def check_dependencies() -> list[str]:
     return problems
 
 
+def check_lock_file() -> list[str]:
+    problems = []
+    requirements = ROOT / 'requirements.txt'
+    lock = ROOT / 'requirements-lock.txt'
+    if not lock.is_file():
+        return ['requirements-lock.txt is missing']
+    wanted = {normalise(line) for line in requirements.read_text(encoding='utf-8').splitlines()
+              if line.strip() and not line.strip().startswith('#')}
+    pinned = {normalise(line.split('==')[0]) for line in lock.read_text(encoding='utf-8').splitlines()
+              if line.strip() and not line.strip().startswith('#')}
+    if wanted - pinned:
+        problems.append('requirements-lock.txt does not pin: ' + ', '.join(sorted(wanted - pinned)))
+    if pinned - wanted:
+        problems.append('requirements-lock.txt has entries not in requirements.txt: '
+                        + ', '.join(sorted(pinned - wanted)))
+    return problems
+
+
 def violations() -> list[str]:
     files = tracked()
     patterns = reuse_annotations()
     return (check_headers(files, patterns) + check_paths(files) +
-            check_run_records(files) + check_dependencies())
+            check_run_records(files) + check_dependencies() + check_lock_file())
 
 
 def main() -> int:

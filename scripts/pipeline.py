@@ -66,13 +66,15 @@ def step(label, *command, cwd=None):
     return (label, tuple(command), cwd)
 
 
-def cmd_setup(dry_run: bool) -> None:
+def cmd_setup(dry_run: bool, exact: bool = False) -> None:
     # Create the environment first, then install into it: resolving the interpreter before
     # the venv exists would install the dependencies into whatever Python invoked this script.
     if not venv_python().is_file():
         run([step('create virtual environment', Path(sys.executable), '-m', 'venv', VENV)], dry_run)
-    run([step('install dependencies', python(), '-m', 'pip', 'install', '-r',
-              ROOT / 'requirements.txt')], dry_run)
+    lock = ROOT / 'requirements-lock.txt'
+    requirements = lock if exact and lock.is_file() else ROOT / 'requirements.txt'
+    print(f'\n== requirements file: {requirements.name}')
+    run([step('install dependencies', python(), '-m', 'pip', 'install', '-r', requirements)], dry_run)
     print('\nEnvironment ready. Next: python scripts/pipeline.py data')
 
 
@@ -222,12 +224,15 @@ def main() -> int:
             sub.add_argument('--run-id', default='demo-run',
                              help='run directory to write (default: demo-run)')
             sub.add_argument('--force', action='store_true', help='retrain even if the run directory exists')
+        if name == 'setup':
+            sub.add_argument('--exact', action='store_true',
+                             help='install requirements-lock.txt (exact versions of the reference environment)')
     serve = subparsers.add_parser('serve', help='start the API and interface')
     serve.add_argument('--port', type=int, default=8765, help='port to listen on (default: 8765)')
 
     args = parser.parse_args()
     handlers = {
-        'setup': lambda: cmd_setup(args.dry_run),
+        'setup': lambda: cmd_setup(args.dry_run, getattr(args, 'exact', False)),
         'data': lambda: cmd_data(args.dry_run),
         'features': lambda: cmd_features(args.dry_run),
         'test': lambda: cmd_test(args.dry_run),

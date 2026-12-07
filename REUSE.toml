@@ -10,7 +10,7 @@ SPDX-PackageDownloadLocation = "https://github.com/Cybermatics-prog/fedbrain-fed
 SPDX-PackageCopyrightText = "2026 Cybermatics-prog"
 
 [[annotations]]
-path = ["configs/*.json", "runs/**/*.json"]
+path = ["configs/*.json", "runs/**/*.json", ".zenodo.json", "codemeta.json"]
 SPDX-FileCopyrightText = "2026 Cybermatics-prog"
 SPDX-License-Identifier = "MIT"
 

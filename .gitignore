@@ -45,3 +45,4 @@ web/ui_*.py
 .DS_Store
 Thumbs.db
 *.log
+.venv.system/
